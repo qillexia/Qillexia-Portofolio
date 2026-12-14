@@ -9,6 +9,7 @@ import {
   SiBootstrap,
   SiKotlin,
   SiDart,
+  SiFlutter,
   SiNodedotjs,
   SiNextdotjs,
   SiPhp,
@@ -41,20 +42,21 @@ interface SkillCategory {
 const SKILL_CATEGORIES: SkillCategory[] = [
   {
     index: "01",
+    title: "Mobile",
+    items: [
+      { name: "Flutter", icon: SiFlutter },
+      { name: "Dart", icon: SiDart },
+      { name: "Kotlin", icon: SiKotlin },
+    ],
+  },
+  {
+    index: "02",
     title: "Frontend",
     items: [
       { name: "React", icon: SiReact },
       { name: "TypeScript", icon: SiTypescript },
       { name: "Tailwind CSS", icon: SiTailwindcss },
       { name: "Bootstrap", icon: SiBootstrap },
-    ],
-  },
-  {
-    index: "02",
-    title: "Mobile",
-    items: [
-      { name: "Kotlin", icon: SiKotlin },
-      { name: "Dart", icon: SiDart },
     ],
   },
   {
@@ -85,7 +87,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Postman", icon: SiPostman },
       { name: "Android Studio", icon: SiAndroidstudio },
       { name: "9Router", icon: SiOpenrouter },
-      { name: "Antigraviy", icon: SiAcode },
+      { name: "Antigravity", icon: SiAcode },
       { name: "VS Code", icon: SiCodeceptjs },
     ],
     isWide: true,
@@ -129,7 +131,7 @@ export default function Skills() {
           </span>
         </div>
         <span className="text-xs text-neutral-400 tracking-[0.18em]">
-          03 / 08
+          03 / 10
         </span>
       </div>
 

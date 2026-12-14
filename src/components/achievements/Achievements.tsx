@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import { useLenis } from "lenis/react";
 import { useLanguage } from "@/context";
@@ -15,31 +15,18 @@ export interface AchievementItem {
   description: string;
   imageSrc?: string;
   objectPosition?: string;
-  credentialUrl?: string;
 }
 
-export const ACHIEVEMENTS: AchievementItem[] = [
+const ACHIEVEMENT_META = [
   {
     id: "achievement-01",
     index: "01",
-    year: "2026",
-    title: "Juara 1 Lomba Web Design Tingkat Nasional",
-    category: "Tingkat Nasional",
-    organizer: "Universitas Muhammadiyah Cirebon",
-    description:
-      "Meraih Juara 1 dalam kompetisi Lomba Web Design Tingkat Nasional pada perhelatan Dies Natalis HIMASANTIKA Universitas Muhammadiyah Cirebon. Proyek ini memadukan estetika tipografi editorial yang presisi, sistem desain modular, dan arsitektur frontend modern yang responsif di berbagai perangkat. Fokus utama mencakup hierarki informasi yang intuitif, optimasi performa rendering antarmuka, serta kepatuhan standar aksesibilitas web guna menghadirkan pengalaman pengguna (UX) yang mulus, dinamis, dan bernilai guna tinggi.",
     imageSrc: "/assets/images/Juara1Web.webp",
     objectPosition: "center 35%",
   },
   {
     id: "achievement-02",
     index: "02",
-    year: "2026",
-    title: "Juara 2 Lomba PKM-PM Olimpiade Mahasiswa",
-    category: "Tingkat Universitas",
-    organizer: "Universitas Kuningan",
-    description:
-      "Meraih Juara 2 dalam ajang Olimpiade Intelektual Mahasiswa bidang Program Kreativitas Mahasiswa Pengabdian kepada Masyarakat (PKM-PM) di Universitas Kuningan. Mengembangkan inovasi sistem IoT Smart Komposter guna mengatasi problematika pencemaran limbah eceng gondok. Mengintegrasikan telemetri sensorik mikrokontroler untuk pemantauan suhu, kelembapan, dan gas dekomposisi secara real-time, mentransformasikan limbah gulma air menjadi pupuk organik bernilai ekonomis guna mendorong pemberdayaan warga setempat.",
     imageSrc: "/assets/images/Juara2PKM.webp",
     objectPosition: "center 68%",
   },
@@ -57,18 +44,20 @@ export default function Achievements({ items: itemsProp }: AchievementsProps) {
   const openRafRef = useRef<number | null>(null);
   const lenis = useLenis();
 
-  const baseItems = itemsProp || ACHIEVEMENTS;
-  const items = baseItems.map((item) => {
-    const translation = t.achievements.items.find((tItem) => tItem.id === item.id);
-    return {
-      ...item,
-      title: translation?.title ?? item.title,
-      category: translation?.category ?? item.category,
-      organizer: translation?.organizer ?? item.organizer,
-      description: translation?.description ?? item.description,
-      year: translation?.year ?? item.year,
-    };
-  });
+  const items = useMemo<AchievementItem[]>(() => {
+    if (itemsProp) return itemsProp;
+    return ACHIEVEMENT_META.map((meta) => {
+      const translation = t.achievements.items.find((tItem) => tItem.id === meta.id);
+      return {
+        ...meta,
+        year: translation?.year ?? "",
+        title: translation?.title ?? meta.id,
+        category: translation?.category ?? "",
+        organizer: translation?.organizer ?? "",
+        description: translation?.description ?? "",
+      };
+    });
+  }, [itemsProp, t.achievements.items]);
 
   const activeItem = items.find((i) => i.id === activeId) ?? null;
 
@@ -105,6 +94,8 @@ export default function Achievements({ items: itemsProp }: AchievementsProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         closeModal();
+      } else if (!isModalVisible) {
+        return;
       } else if (e.key === "ArrowRight") {
         const idx = items.findIndex((i) => i.id === activeId);
         if (idx !== -1 && idx < items.length - 1) {
@@ -124,7 +115,7 @@ export default function Achievements({ items: itemsProp }: AchievementsProps) {
       lenis?.start();
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeId, items, lenis]);
+  }, [activeId, isModalVisible, items, lenis]);
 
   return (
     <section
@@ -139,7 +130,7 @@ export default function Achievements({ items: itemsProp }: AchievementsProps) {
           </span>
         </div>
         <span className="text-xs text-neutral-400 tracking-[0.18em]">
-          05 / 08
+          05 / 10
         </span>
       </div>
 
@@ -414,7 +405,7 @@ export default function Achievements({ items: itemsProp }: AchievementsProps) {
               </div>
               <div className="flex items-center gap-3 text-xs text-neutral-400 font-medium tracking-wider pt-1 sm:pt-0">
                 <span>{activeItem.year}</span>
-                <span className="text-neutral-700">//</span>
+                <span className="text-neutral-700">{"//"}</span>
                 <span>{activeItem.category}</span>
               </div>
             </div>

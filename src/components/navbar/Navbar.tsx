@@ -5,23 +5,10 @@ import { useLenis } from "lenis/react";
 
 import { useLanguage } from "@/context";
 
-interface NavItem {
-  label: string;
-  href: string;
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { label: "Intro", href: "#intro" },
-  { label: "Works", href: "#works" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Organizations", href: "#organizations" },
-  { label: "Contact", href: "#contact" },
-];
-
 export default function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const lenis = useLenis();
-  const navItems = t.navbar.items || NAV_ITEMS;
+  const navItems = t.navbar.items;
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,

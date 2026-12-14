@@ -8,11 +8,27 @@ interface IntroProps {
   imageSrc?: string;
 }
 
+function renderFormattedParagraph(text: string) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <span key={idx} className="text-neutral-950 font-medium">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*")) {
+      return <em key={idx}>{part.slice(1, -1)}</em>;
+    }
+    return part;
+  });
+}
+
 export default function Intro({
   headline,
   imageSrc = "/assets/images/PasPhoto.webp",
 }: IntroProps) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const displayHeadline = headline || t.intro.headline;
 
   return (
@@ -28,7 +44,7 @@ export default function Intro({
           </span>
         </div>
         <span className="text-xs text-neutral-400 tracking-[0.18em]">
-          02 / 08
+          02 / 10
         </span>
       </div>
 
@@ -62,89 +78,9 @@ export default function Intro({
 
             {/* Teks narasi profil */}
             <div className="space-y-4 text-sm sm:text-base text-neutral-600 font-light leading-relaxed tracking-normal text-justify">
-              {lang === "ENG" ? (
-                <>
-                  <p>
-                    I am{" "}
-                    <span className="text-neutral-950 font-medium">
-                      Muhammad Haqil Abdillah
-                    </span>
-                    , an Informatics Engineering student at Universitas Kuningan
-                    focusing on{" "}
-                    <span className="text-neutral-950 font-medium">
-                      Web Design
-                    </span>
-                    ,{" "}
-                    <span className="text-neutral-950 font-medium">
-                      Web &amp; Mobile Development
-                    </span>
-                    , and the{" "}
-                    <span className="text-neutral-950 font-medium">
-                      Internet of Things (IoT)
-                    </span>
-                    . I specialize in designing intuitive interfaces while building
-                    integrated applications using technologies such as React,
-                    Next.js, PHP, Kotlin, and Dart to deliver robust, purposeful
-                    digital solutions.
-                  </p>
-                  <p>
-                    Beyond software development, I actively explore hardware
-                    integrations through IoT initiatives and campus leadership roles
-                    to sharpen teamwork and organizational agility. Guided by an
-                    adaptive mindset and a relentless problem-solving focus, I am
-                    eager to embrace emerging technologies and collaborate on
-                    forward-thinking projects.
-                  </p>
-                  <p>
-                    To me, software engineering and visual sensibility must
-                    progress in unison. Every line of code and design decision is an
-                    intentional effort to distill complex systems into calm,
-                    efficient, and meaningful digital experiences.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p>
-                    Saya{" "}
-                    <span className="text-neutral-950 font-medium">
-                      Muhammad Haqil Abdillah
-                    </span>
-                    , mahasiswa Teknik Informatika Universitas Kuningan yang
-                    berfokus pada bidang{" "}
-                    <span className="text-neutral-950 font-medium">
-                      Web Design
-                    </span>
-                    ,{" "}
-                    <span className="text-neutral-950 font-medium">
-                      Web &amp; Mobile Development
-                    </span>
-                    , serta{" "}
-                    <span className="text-neutral-950 font-medium">
-                      Internet of Things (IoT)
-                    </span>
-                    . Saya terbiasa merancang antarmuka yang intuitif sekaligus
-                    membangun aplikasi terintegrasi menggunakan teknologi seperti
-                    React, Next.js, PHP, Kotlin, dan Dart untuk menghasilkan
-                    solusi digital yang fungsional.
-                  </p>
-                  <p>
-                    Selain pengembangan perangkat lunak, saya juga mengeksplorasi
-                    integrasi perangkat keras dalam proyek berbasis IoT serta aktif
-                    dalam kegiatan organisasi kampus guna mengasah kepemimpinan dan
-                    kolaborasi tim. Dengan pendekatan yang adaptif dan fokus pada
-                    penyelesaian masalah (<em>problem solving</em>), saya selalu
-                    antusias mempelajari teknologi baru serta berkolaborasi dalam
-                    berbagai proyek pengembangan.
-                  </p>
-                  <p>
-                    Bagi saya, rekayasa perangkat lunak dan kepekaan visual harus
-                    berjalan selaras. Setiap baris kode dan keputusan desain
-                    merupakan proses terencana untuk menyaring kerumitan sistem
-                    menjadi solusi digital yang tenang, efisien, dan bernilai
-                    guna.
-                  </p>
-                </>
-              )}
+              {t.intro.paragraphs.map((paragraph, idx) => (
+                <p key={idx}>{renderFormattedParagraph(paragraph)}</p>
+              ))}
             </div>
 
             {/* Stamp Box + Download CV: row on desktop, stacked full-width on mobile */}

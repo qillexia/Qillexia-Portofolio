@@ -3,7 +3,9 @@ import { Intro } from "@/components/intro";
 import { Skills } from "@/components/skills";
 import { Works } from "@/components/works";
 import { Achievements } from "@/components/achievements";
+import { Scholarships } from "@/components/scholarships";
 import { Certifications } from "@/components/certifications";
+import { Experience } from "@/components/experience";
 import { Organizations } from "@/components/organizations";
 import { Contact } from "@/components/contact";
 
@@ -16,7 +18,9 @@ export default function Home() {
         <Skills />
         <Works />
         <Achievements />
+        <Scholarships />
         <Certifications />
+        <Experience />
         <Organizations />
         <Contact />
       </div>

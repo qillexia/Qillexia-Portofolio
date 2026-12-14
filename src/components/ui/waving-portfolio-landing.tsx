@@ -345,12 +345,25 @@ export type WavingPortfolioLandingProps = {
   sectionBadge?: string;
   /** Section index text (e.g. "01 / 05"). */
   sectionIndex?: string;
+  /** Owner display name shown at the bottom left. */
+  ownerName?: string;
+  /** Primary role shown at the bottom right. */
+  ownerRole?: string;
 };
 
 const WAVE_MS = 1800;
 const WAVE_AT = 2100;
 const BUBBLE_AT = 4000;
 const READY_AT = 4250;
+
+const emptySubscribe = () => () => {};
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const getReducedMotionSnapshot = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function WavingPortfolioLanding({
   lettersLeft = ["P", "F"],
@@ -366,38 +379,35 @@ export default function WavingPortfolioLanding({
   className = "",
   sectionBadge = "Section [01]",
   sectionIndex = "01 / 05",
+  ownerName,
+  ownerRole,
 }: WavingPortfolioLandingProps) {
   const uid = React.useId().replace(/:/g, "");
   const rootRef = React.useRef<HTMLDivElement>(null);
   const headRef = React.useRef<SVGGElement>(null);
   const frame = React.useRef(0);
   const timers = React.useRef<number[]>([]);
-  const lastRoll = React.useRef<number[]>([]);
+  const rollingLock = React.useRef<boolean[]>([]);
   const wavingRef = React.useRef(false);
 
-  const [mounted, setMounted] = React.useState(false);
-  const [reduced, setReduced] = React.useState(false);
-  const [ready, setReady] = React.useState(false);
+  const mounted = React.useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const reduced = React.useSyncExternalStore(subscribeReducedMotion, getReducedMotionSnapshot, () => false);
+  const [introReady, setIntroReady] = React.useState(false);
   const [waving, setWaving] = React.useState(false);
-  const [bubbleVisible, setBubbleVisible] = React.useState(false);
+  const [introBubbleVisible, setIntroBubbleVisible] = React.useState(false);
   const [rolls, setRolls] = React.useState<number[]>([]);
   const [compact, setCompact] = React.useState(false);
 
-  const later = (fn: () => void, ms: number) => {
+  const later = React.useCallback((fn: () => void, ms: number) => {
     const id = window.setTimeout(fn, ms);
     timers.current.push(id);
     return id;
-  };
+  }, []);
 
   React.useEffect(() => {
-    setMounted(true);
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
+    const activeTimers = timers.current;
     return () => {
-      mq.removeEventListener("change", sync);
-      timers.current.forEach(clearTimeout);
+      activeTimers.forEach(clearTimeout);
       cancelAnimationFrame(frame.current);
     };
   }, []);
@@ -421,39 +431,38 @@ export default function WavingPortfolioLanding({
       wavingRef.current = false;
       setWaving(false);
     }, WAVE_MS);
-  }, []);
+  }, [later]);
 
+  const skipIntro = !intro || reduced;
+  const ready = mounted && (skipIntro || introReady);
+  const bubbleVisible = mounted && (skipIntro || introBubbleVisible);
   const playing = mounted && intro && !reduced;
 
   React.useEffect(() => {
-    if (!mounted) return;
-    if (!intro || reduced) {
-      setReady(true);
-      setBubbleVisible(true);
-      return;
-    }
-    setReady(false);
-    setBubbleVisible(false);
+    if (!mounted || skipIntro) return;
     const a = later(wave, WAVE_AT);
-    const b = later(() => setBubbleVisible(true), BUBBLE_AT);
-    const c = later(() => setReady(true), READY_AT);
+    const b = later(() => setIntroBubbleVisible(true), BUBBLE_AT);
+    const c = later(() => setIntroReady(true), READY_AT);
     return () => {
       clearTimeout(a);
       clearTimeout(b);
       clearTimeout(c);
     };
-  }, [mounted, intro, reduced, wave]);
+  }, [mounted, skipIntro, wave, later]);
 
+  const [leftTop, leftBottom] = lettersLeft;
+  const [rightTop, rightBottom] = lettersRight;
   const L = React.useMemo(
-    () => layoutPoster(lettersLeft, giantLetter, lettersRight, compact),
-    [lettersLeft.join("|"), giantLetter, lettersRight.join("|"), compact],
+    () => layoutPoster([leftTop, leftBottom], giantLetter, [rightTop, rightBottom], compact),
+    [leftTop, leftBottom, giantLetter, rightTop, rightBottom, compact],
   );
 
   const reroll = (i: number) => {
-    if (!ready || reduced) return;
-    const now = performance.now();
-    if (now - (lastRoll.current[i] ?? 0) < 650) return;
-    lastRoll.current[i] = now;
+    if (!ready || reduced || rollingLock.current[i]) return;
+    rollingLock.current[i] = true;
+    later(() => {
+      rollingLock.current[i] = false;
+    }, 650);
     setRolls((r) => {
       const n = [...r];
       n[i] = (n[i] ?? 0) + 1;
@@ -555,7 +564,7 @@ export default function WavingPortfolioLanding({
       {/* Main Kinetic Typography Poster with Character */}
       <div className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-center z-10">
         <svg
-          className="w-full h-auto max-h-[72vh] wpl-poster"
+          className="w-full h-auto max-h-[66vh] sm:max-h-[70vh] wpl-poster"
           viewBox={"0 0 " + L.width + " " + L.height}
           preserveAspectRatio="xMidYMid meet"
         >
@@ -654,6 +663,21 @@ export default function WavingPortfolioLanding({
           </g>
         </svg>
       </div>
+
+      {(ownerName || ownerRole) && (
+        <div className="absolute bottom-6 md:bottom-8 inset-x-0 w-full max-w-[1440px] mx-auto px-8 md:px-14 lg:px-16 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 z-20 pointer-events-none">
+          {ownerName ? (
+            <span className="text-xs sm:text-[13px] font-bold tracking-[0.16em] uppercase text-neutral-950">
+              {ownerName}
+            </span>
+          ) : null}
+          {ownerRole ? (
+            <span className="text-[11px] sm:text-xs font-medium tracking-[0.16em] uppercase text-neutral-500">
+              {ownerRole}
+            </span>
+          ) : null}
+        </div>
+      )}
     </div>
   );
 }
@@ -743,7 +767,7 @@ const WPL_CSS = `
 .wpl-root{position:relative;width:100%;overflow:hidden;background:var(--wpl-paper);color:var(--wpl-ink);container-type:size;isolation:isolate;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .wpl-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wpl-poster{display:block;max-width:100%;overflow:visible;z-index:2}
-.wpl-label{font-family:var(--font-pp-mori),ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:28px;letter-spacing:.04em;fill:var(--wpl-accent)}
+.wpl-label{font-family:var(--font-mori),ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:28px;letter-spacing:.04em;fill:var(--wpl-accent)}
 .wpl-par-letters{transform:translate(calc(var(--wpl-mx,0) * -12px),calc(var(--wpl-my,0) * -6px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .wpl-par-char{transform:translate(calc(var(--wpl-mx,0) * 8px),0px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .wpl-reel.is-rolling{animation:wpl-roll var(--dur,1.3s) var(--delay,0s) both}

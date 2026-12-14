@@ -3,13 +3,11 @@ import type { Dictionary } from "./types";
 export const dictionaryENG: Dictionary = {
   navbar: {
     brand: "Portfolio",
-    menu: "Menu",
-    close: "Close",
     items: [
       { label: "Intro", href: "#intro" },
       { label: "Works", href: "#works" },
       { label: "Achievements", href: "#achievements" },
-      { label: "Organizations", href: "#organizations" },
+      { label: "Experience", href: "#experience" },
       { label: "Contact", href: "#contact" },
     ],
   },
@@ -22,11 +20,11 @@ export const dictionaryENG: Dictionary = {
     figureTag: "[ Fig. 01 ]",
     portraitLabel: "Portrait",
     headline:
-      "Software Engineer & Creative Developer exploring the intersection between system clarity and visual aesthetics.",
+      "Mobile & Frontend Developer focused on feature implementation, API integration, and structured application architecture.",
     paragraphs: [
-      "I am Muhammad Haqil Abdillah, an Informatics Engineering student at Kuningan University focusing on Web Design, Web & Mobile Development, and the Internet of Things (IoT). I specialize in designing intuitive interfaces while building integrated applications using technologies such as React, Next.js, PHP, Kotlin, and Dart to deliver robust, purposeful digital solutions.",
-      "Beyond software development, I actively explore hardware integrations through IoT initiatives and campus leadership roles to sharpen teamwork and organizational agility. Guided by an adaptive mindset and a relentless problem-solving focus, I am eager to embrace emerging technologies and collaborate on forward-thinking projects.",
-      "To me, software engineering and visual sensibility must progress in unison. Every line of code and design decision is an intentional effort to distill complex systems into calm, efficient, and meaningful digital experiences.",
+      "I am **Muhammad Haqil Abdillah**, an Informatics Engineering student at Kuningan University focusing on **Mobile Development** and **Frontend Development** for feature implementation and API integration. I build functional mobile applications seamlessly connected to backend services using Flutter, Dart, Kotlin, React, Next.js, and TypeScript.",
+      "Beyond application feature development and API integration, I also maintain supporting capabilities in the **Internet of Things (IoT)** and stay active in campus and community organizations to sharpen leadership and team collaboration. Guided by an adaptive mindset and a problem-solving focus, I continually apply modern software engineering practices across development projects.",
+      "To me, application quality relies on clean feature logic, reliable data flow, and a smooth user experience. Every line of code is written intentionally to translate complex system requirements into dependable, efficient, and meaningful applications.",
     ],
     institution: "KUNINGAN UNIVERSITY",
     major: "INFORMATICS ENGINEERING",
@@ -39,7 +37,6 @@ export const dictionaryENG: Dictionary = {
   works: {
     sectionTag: "Section [04]",
     title: "Selected Works",
-    viewProject: "View Project",
     viewMore: "View More Works",
     viewLess: "Show Less",
     items: [
@@ -92,7 +89,6 @@ export const dictionaryENG: Dictionary = {
     title: "Honors & Achievements",
     zoomLabel: "Enlarge",
     modalDocTag: "Achievement Documentation",
-    modalDocTitle: "Achievement Documentation",
     modalClose: "Close",
     items: [
       {
@@ -115,8 +111,33 @@ export const dictionaryENG: Dictionary = {
       },
     ],
   },
-  certifications: {
+  scholarships: {
     sectionTag: "Section [06]",
+    title: "Scholarships & Programs",
+    items: [
+      {
+        id: "scholarship-bi",
+        year: "2026",
+        title: "Bank Indonesia Scholarship Awardee",
+        category: "Scholarship",
+        organizer: "Bank Indonesia",
+        description:
+          "Selected as a Bank Indonesia Scholarship awardee for academic achievement and active membership in Generasi Baru Indonesia (GenBI) Cirebon — Kuningan University Commissariat.",
+      },
+      {
+        id: "scholarship-dbs",
+        year: "2026",
+        title:
+          "Progressive Scholarship Awardee (AI Engineer Track) — Coding Camp 2026 powered by DBS Foundation",
+        category: "Scholarship",
+        organizer: "DBS Foundation & Dicoding Indonesia",
+        description:
+          "Selected as a progressive scholarship recipient on the AI Engineer learning track in Coding Camp 2026 powered by DBS Foundation, focusing on artificial intelligence development and modern software engineering.",
+      },
+    ],
+  },
+  certifications: {
+    sectionTag: "Section [07]",
     title: "Certificates & Licenses",
     showMore: "View More ({count} Certificates)",
     showLess: "Show Less",
@@ -265,8 +286,26 @@ export const dictionaryENG: Dictionary = {
       },
     ],
   },
+  experience: {
+    sectionTag: "Section [08]",
+    title: "Experience",
+    items: [
+      {
+        id: "exp-safrenz",
+        company: "PT Karya Inovasi Hantara (Safrenz)",
+        role: "Mobile & Frontend Developer — Intern",
+        period: "2026 — Present",
+        mode: "Remote",
+        highlights: [
+          "Implemented mobile app features and frontend user flows.",
+          "Integrated REST APIs and managed application state and data flow.",
+          "Collaborated remotely on feature testing and bug fixes.",
+        ],
+      },
+    ],
+  },
   organizations: {
-    sectionTag: "Section [07]",
+    sectionTag: "Section [09]",
     title: "Organizational Experience",
     items: [
       {
@@ -370,15 +409,26 @@ export const dictionaryENG: Dictionary = {
           },
         ],
       },
+      {
+        id: "org-genbi",
+        name: "Generasi Baru Indonesia (GenBI) Cirebon — Kuningan University Commissariat",
+        roles: [
+          {
+            id: "genbi-pubsos-2026",
+            role: "Publication and Socialization Division — Member",
+            period: "Period 2026",
+          },
+        ],
+      },
     ],
   },
   contact: {
-    sectionTag: "Section [08]",
+    sectionTag: "Section [10]",
     inquiriesTag: "Inquiries & Collaboration",
     heading: "Let's Connect & Build Meaningful Digital Solutions Together.",
     availabilityTag: "Collaboration Availability",
     availabilityDesc:
-      "Open for software engineering collaborations, web & mobile UI design, IoT system implementation, as well as internship and applied technology research opportunities.",
+      "Open for mobile application development collaborations, frontend feature implementation and API integration, supporting IoT projects, as well as internship and applied technology research opportunities.",
     emailTag: "Direct Email Inquiry",
     copyEmail: "Copy Email",
     copiedEmail: "Copied ✓",

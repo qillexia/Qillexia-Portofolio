@@ -42,16 +42,23 @@ export interface CertificateItemTranslation {
 
 export interface ProjectItemTranslation {
   id: string;
-  title?: string;
-  category?: string;
+  title: string;
+  category: string;
   description: string;
+}
+
+export interface ExperienceItemTranslation {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  mode: string;
+  highlights: string[];
 }
 
 export interface Dictionary {
   navbar: {
     brand: string;
-    menu: string;
-    close: string;
     items: NavItemTranslation[];
   };
   hero: {
@@ -75,7 +82,6 @@ export interface Dictionary {
   works: {
     sectionTag: string;
     title: string;
-    viewProject: string;
     viewMore: string;
     viewLess: string;
     items: ProjectItemTranslation[];
@@ -85,8 +91,12 @@ export interface Dictionary {
     title: string;
     zoomLabel: string;
     modalDocTag: string;
-    modalDocTitle: string;
     modalClose: string;
+    items: AchievementItemTranslation[];
+  };
+  scholarships: {
+    sectionTag: string;
+    title: string;
     items: AchievementItemTranslation[];
   };
   certifications: {
@@ -99,6 +109,11 @@ export interface Dictionary {
     nextCertificate: string;
     closeModal: string;
     items: CertificateItemTranslation[];
+  };
+  experience: {
+    sectionTag: string;
+    title: string;
+    items: ExperienceItemTranslation[];
   };
   organizations: {
     sectionTag: string;

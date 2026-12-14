@@ -9,27 +9,12 @@ const mori = localFont({
   src: [
     {
       path: "../../public/fonts/PPMori-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/PPMori-Regular.woff2",
-      weight: "500",
+      weight: "400 500",
       style: "normal",
     },
     {
       path: "../../public/fonts/PPMori-SemiBold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/PPMori-SemiBold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/PPMori-SemiBold.woff2",
-      weight: "800",
+      weight: "600 800",
       style: "normal",
     },
   ],
@@ -38,8 +23,24 @@ const mori = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio — Minimalist",
-  description: "A clean, minimalist black and white portfolio",
+  metadataBase: new URL("https://qillexia-portofolio.vercel.app"),
+  title: "Muhammad Haqil Abdillah — Mobile & Frontend Developer",
+  description:
+    "Portfolio of Muhammad Haqil Abdillah, Mobile & Frontend Developer focused on feature implementation, API integration, Flutter, Dart, Kotlin, React, Next.js, and supporting IoT solutions.",
+  openGraph: {
+    title: "Muhammad Haqil Abdillah — Mobile & Frontend Developer",
+    description:
+      "Mobile & Frontend Developer focused on feature implementation and API integration with Flutter, Dart, Kotlin, React, and Next.js.",
+    url: "https://qillexia-portofolio.vercel.app",
+    type: "website",
+    locale: "id_ID",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muhammad Haqil Abdillah — Mobile & Frontend Developer",
+    description:
+      "Mobile & Frontend Developer focused on feature implementation and API integration with Flutter, Dart, Kotlin, React, and Next.js.",
+  },
 };
 
 export default function RootLayout({

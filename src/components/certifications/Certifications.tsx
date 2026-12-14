@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import { useLenis } from "lenis/react";
 import { useLanguage } from "@/context";
@@ -16,191 +16,30 @@ export interface CertificateItem {
 
 const INITIAL_LIMIT = 15;
 
-export const CERTIFICATES: CertificateItem[] = [
-  {
-    id: "cert-juara1-web",
-    index: "01",
-    title: "Juara 1 Lomba Web Design Tingkat Nasional",
-    issuer: "Universitas Muhammadiyah Cirebon",
-    date: "Sep 2026",
-    imageSrc: "/assets/images/Sertifikat/Juara-1-Lomba-Web-Design-Tingkat-Nasional-UMC.png",
-  },
-  {
-    id: "cert-juara2-pkm",
-    index: "02",
-    title: "Juara 2 Lomba PKM-PM Olimpiade Mahasiswa",
-    issuer: "Universitas Kuningan",
-    date: "Jun 2026",
-    imageSrc: "/assets/images/Sertifikat/Juara-2-Lomba-PKM-PM-UNIKU.png",
-  },
-  {
-    id: "cert-aws-ai-academy",
-    index: "03",
-    title: "AWS AI Academy 2026 (Level Dasar & Pemula)",
-    issuer: "AWS & Dicoding Indonesia",
-    date: "Sep 2026",
-    imageSrc: "/assets/images/Sertifikat/AWS-AI-Academy-2026-Basic-and-Beginner.png",
-  },
-  {
-    id: "cert-genai-azure",
-    index: "04",
-    title: "Membangun Aplikasi Gen AI dengan Microsoft Azure",
-    issuer: "Dicoding Indonesia",
-    date: "Agu 2026",
-    imageSrc: "/assets/images/Sertifikat/Membangun-Aplikasi-Gen-AI-dengan-Microsoft-Azure.png",
-  },
-  {
-    id: "cert-ds-fabric",
-    index: "05",
-    title: "Belajar Penerapan Data Science dengan Microsoft Fabric",
-    issuer: "Dicoding Indonesia",
-    date: "Agu 2026",
-    imageSrc: "/assets/images/Sertifikat/Belajar-Penerapan-Data-Science-dengan-Microsoft-Fabric.png",
-  },
-  {
-    id: "cert-sdd-kiro",
-    index: "06",
-    title: "Spec-Driven Development dengan Kiro",
-    issuer: "Dicoding Indonesia",
-    date: "Agu 2026",
-    imageSrc: "/assets/images/Sertifikat/Spec-Driven-Development-dengan-Kiro.png",
-  },
-  {
-    id: "cert-ignite-2026",
-    index: "07",
-    title: "Panitia IoT Generation Initiative & Tech Exhibition (IGNITE)",
-    issuer: "Universitas Kuningan",
-    date: "Agu 2026",
-    imageSrc: "/assets/images/Sertifikat/Panitia-IGNITE-2026-IoT-Generation-Initiative.png",
-  },
-  {
-    id: "cert-pm-cihirup-2026",
-    index: "08",
-    title: "Panitia Pengabdian Masyarakat (Desa Cihirup)",
-    issuer: "Universitas Kuningan",
-    date: "Jul 2026",
-    imageSrc: "/assets/images/Sertifikat/Panitia-Pengabdian-Masyarakat-Desa-Cihirup-2026.png",
-  },
-  {
-    id: "cert-ekraf-bootcamp",
-    index: "09",
-    title: "Productivity with AI Bootcamp — Badan Ekraf Digital Talent 2026",
-    issuer: "Badan Ekonomi Kreatif RI & Dicoding",
-    date: "Mei 2026",
-    imageSrc: "/assets/images/Sertifikat/Productivity-with-AI-Bootcamp-Badan-Ekraf-2026.png",
-  },
-  {
-    id: "cert-ekraf-partisipasi",
-    index: "10",
-    title: "Badan Ekraf Digital Talent 2026 — Program Pelatihan",
-    issuer: "Badan Ekonomi Kreatif RI & Dicoding",
-    date: "Mei 2026",
-    imageSrc: "/assets/images/Sertifikat/Sertifikat-Partisipasi-Badan-Ekraf-Digital-Talent-2026.png",
-  },
-  {
-    id: "cert-dart",
-    index: "11",
-    title: "Memulai Pemrograman dengan Dart",
-    issuer: "Dicoding Indonesia",
-    date: "Apr 2026",
-    imageSrc: "/assets/images/Sertifikat/Memulai-Pemrograman-dengan-Dart.png",
-  },
-  {
-    id: "cert-mobile-dev",
-    index: "12",
-    title: "Belajar Dasar Pengembangan Aplikasi Mobile",
-    issuer: "Dicoding Indonesia",
-    date: "Apr 2026",
-    imageSrc: "/assets/images/Sertifikat/Belajar-Dasar-Pengembangan-Aplikasi-Mobile.png",
-  },
-  {
-    id: "cert-ml-pemula",
-    index: "13",
-    title: "Belajar Machine Learning untuk Pemula",
-    issuer: "Dicoding Indonesia",
-    date: "Mar 2026",
-    imageSrc: "/assets/images/Sertifikat/Belajar-Machine-Learning-untuk-Pemula.png",
-  },
-  {
-    id: "cert-python",
-    index: "14",
-    title: "Memulai Pemrograman dengan Python",
-    issuer: "Dicoding Indonesia",
-    date: "Jan 2026",
-    imageSrc: "/assets/images/Sertifikat/Memulai-Pemrograman-dengan-Python.png",
-  },
-  {
-    id: "cert-financial",
-    index: "15",
-    title: "Introduction to Financial Literacy",
-    issuer: "Dicoding Indonesia",
-    date: "Jan 2026",
-    imageSrc: "/assets/images/Sertifikat/Introduction-to-Financial-Literacy.png",
-  },
-  {
-    id: "cert-aws-genai",
-    index: "16",
-    title: "Belajar Dasar Cloud dan Gen AI di AWS",
-    issuer: "Dicoding Indonesia",
-    date: "Jan 2026",
-    imageSrc: "/assets/images/Sertifikat/Belajar-Dasar-Cloud-dan-Gen-AI-di-AWS.png",
-  },
-  {
-    id: "cert-ai",
-    index: "17",
-    title: "Belajar Dasar AI",
-    issuer: "Dicoding Indonesia",
-    date: "Jan 2026",
-    imageSrc: "/assets/images/Sertifikat/Belajar-Dasar-AI.png",
-  },
-  {
-    id: "cert-technoversary-2025",
-    index: "18",
-    title: "Panitia Techno Versary 2025",
-    issuer: "Universitas Kuningan",
-    date: "Des 2025",
-    imageSrc: "/assets/images/Sertifikat/Panitia-Techno-Versary-HIMATI-2025.png",
-  },
-  {
-    id: "cert-pemateri-pbk-2025",
-    index: "19",
-    title: "Pemateri Workshop & Seminar Teknologi Digital Future Tech",
-    issuer: "Paguyuban Barudak Komputer (PBK)",
-    date: "Nov 2025",
-    imageSrc: "/assets/images/Sertifikat/Pemateri-Workshop-Seminar-Future-Tech-PBK-2025.png",
-  },
-  {
-    id: "cert-mentor-connect-code",
-    index: "20",
-    title: "Mentor Connect & Code 2025",
-    issuer: "Universitas Kuningan",
-    date: "Okt 2025",
-    imageSrc: "/assets/images/Sertifikat/Mentor-Connect-and-Code-HIMATI-2025.png",
-  },
-  {
-    id: "cert-panitia-connect-code",
-    index: "21",
-    title: "Panitia Connect & Code 2025",
-    issuer: "Universitas Kuningan",
-    date: "Okt 2025",
-    imageSrc: "/assets/images/Sertifikat/Panitia-Connect-and-Code-HIMATI-2025.png",
-  },
-  {
-    id: "cert-pkkmb-2025",
-    index: "22",
-    title: "Panitia PKKMB Fakultas Ilmu Komputer 2025",
-    issuer: "Universitas Kuningan",
-    date: "Sep 2025",
-    imageSrc: "/assets/images/Sertifikat/Panitia-PKKMB-FKOM-Universitas-Kuningan-2025.png",
-  },
-  {
-    id: "cert-pm-ciputat-2025",
-    index: "23",
-    title: "Panitia Pengabdian Masyarakat (Desa Ciputat)",
-    issuer: "Universitas Kuningan",
-    date: "Jun 2025",
-    imageSrc: "/assets/images/Sertifikat/Panitia-Pengabdian-Masyarakat-Desa-Ciputat-2025.png",
-  },
+const CERTIFICATE_META = [
+  { id: "cert-juara1-web", index: "01", imageSrc: "/assets/images/Sertifikat/Juara-1-Lomba-Web-Design-Tingkat-Nasional-UMC.webp" },
+  { id: "cert-juara2-pkm", index: "02", imageSrc: "/assets/images/Sertifikat/Juara-2-Lomba-PKM-PM-UNIKU.webp" },
+  { id: "cert-aws-ai-academy", index: "03", imageSrc: "/assets/images/Sertifikat/AWS-AI-Academy-2026-Basic-and-Beginner.webp" },
+  { id: "cert-genai-azure", index: "04", imageSrc: "/assets/images/Sertifikat/Membangun-Aplikasi-Gen-AI-dengan-Microsoft-Azure.webp" },
+  { id: "cert-ds-fabric", index: "05", imageSrc: "/assets/images/Sertifikat/Belajar-Penerapan-Data-Science-dengan-Microsoft-Fabric.webp" },
+  { id: "cert-sdd-kiro", index: "06", imageSrc: "/assets/images/Sertifikat/Spec-Driven-Development-dengan-Kiro.webp" },
+  { id: "cert-ignite-2026", index: "07", imageSrc: "/assets/images/Sertifikat/Panitia-IGNITE-2026-IoT-Generation-Initiative.webp" },
+  { id: "cert-pm-cihirup-2026", index: "08", imageSrc: "/assets/images/Sertifikat/Panitia-Pengabdian-Masyarakat-Desa-Cihirup-2026.webp" },
+  { id: "cert-ekraf-bootcamp", index: "09", imageSrc: "/assets/images/Sertifikat/Productivity-with-AI-Bootcamp-Badan-Ekraf-2026.webp" },
+  { id: "cert-ekraf-partisipasi", index: "10", imageSrc: "/assets/images/Sertifikat/Sertifikat-Partisipasi-Badan-Ekraf-Digital-Talent-2026.webp" },
+  { id: "cert-dart", index: "11", imageSrc: "/assets/images/Sertifikat/Memulai-Pemrograman-dengan-Dart.webp" },
+  { id: "cert-mobile-dev", index: "12", imageSrc: "/assets/images/Sertifikat/Belajar-Dasar-Pengembangan-Aplikasi-Mobile.webp" },
+  { id: "cert-ml-pemula", index: "13", imageSrc: "/assets/images/Sertifikat/Belajar-Machine-Learning-untuk-Pemula.webp" },
+  { id: "cert-python", index: "14", imageSrc: "/assets/images/Sertifikat/Memulai-Pemrograman-dengan-Python.webp" },
+  { id: "cert-financial", index: "15", imageSrc: "/assets/images/Sertifikat/Introduction-to-Financial-Literacy.webp" },
+  { id: "cert-aws-genai", index: "16", imageSrc: "/assets/images/Sertifikat/Belajar-Dasar-Cloud-dan-Gen-AI-di-AWS.webp" },
+  { id: "cert-ai", index: "17", imageSrc: "/assets/images/Sertifikat/Belajar-Dasar-AI.webp" },
+  { id: "cert-technoversary-2025", index: "18", imageSrc: "/assets/images/Sertifikat/Panitia-Techno-Versary-HIMATI-2025.webp" },
+  { id: "cert-pemateri-pbk-2025", index: "19", imageSrc: "/assets/images/Sertifikat/Pemateri-Workshop-Seminar-Future-Tech-PBK-2025.webp" },
+  { id: "cert-mentor-connect-code", index: "20", imageSrc: "/assets/images/Sertifikat/Mentor-Connect-and-Code-HIMATI-2025.webp" },
+  { id: "cert-panitia-connect-code", index: "21", imageSrc: "/assets/images/Sertifikat/Panitia-Connect-and-Code-HIMATI-2025.webp" },
+  { id: "cert-pkkmb-2025", index: "22", imageSrc: "/assets/images/Sertifikat/Panitia-PKKMB-FKOM-Universitas-Kuningan-2025.webp" },
+  { id: "cert-pm-ciputat-2025", index: "23", imageSrc: "/assets/images/Sertifikat/Panitia-Pengabdian-Masyarakat-Desa-Ciputat-2025.webp" },
 ];
 
 export default function Certifications() {
@@ -213,16 +52,19 @@ export default function Certifications() {
   const openRafRef = useRef<number | null>(null);
   const lenis = useLenis();
 
-  const items: CertificateItem[] = CERTIFICATES.map((cert) => {
-    const translation = t.certifications.items.find((c) => c.id === cert.id);
-    if (!translation) return cert;
-    return {
-      ...cert,
-      title: translation.title,
-      issuer: translation.issuer,
-      date: translation.date,
-    };
-  });
+  const items = useMemo<CertificateItem[]>(
+    () =>
+      CERTIFICATE_META.map((meta) => {
+        const translation = t.certifications.items.find((c) => c.id === meta.id);
+        return {
+          ...meta,
+          title: translation?.title ?? meta.id,
+          issuer: translation?.issuer ?? "",
+          date: translation?.date ?? "",
+        };
+      }),
+    [t.certifications.items],
+  );
 
   const activeCert = items.find((c) => c.id === activeId) ?? null;
 
@@ -259,7 +101,10 @@ export default function Certifications() {
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartRef.current === null) return;
+    if (touchStartRef.current === null || !isModalVisible) {
+      touchStartRef.current = null;
+      return;
+    }
     const diff = touchStartRef.current - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 45) {
       if (diff > 0) {
@@ -288,6 +133,8 @@ export default function Certifications() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         closeModal();
+      } else if (!isModalVisible) {
+        return;
       } else if (e.key === "ArrowRight") {
         const idx = items.findIndex((c) => c.id === activeId);
         if (idx !== -1 && idx < items.length - 1) {
@@ -307,7 +154,7 @@ export default function Certifications() {
       lenis?.start();
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeId, lenis, items]);
+  }, [activeId, isModalVisible, lenis, items]);
 
   const renderCertRow = (cert: CertificateItem) => (
     <button
@@ -367,7 +214,7 @@ export default function Certifications() {
           </span>
         </div>
         <span className="text-xs text-neutral-400 tracking-[0.18em]">
-          06 / 08
+          07 / 10
         </span>
       </div>
 

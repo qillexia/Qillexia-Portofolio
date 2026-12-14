@@ -13,7 +13,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scrollbar-gutter: stable;
   color-scheme: light;
   scrollbar-color: #c4c4c4 #ffffff;

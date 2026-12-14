@@ -20,109 +20,15 @@ export interface OrganizationRecord {
   id: string;
   name: string;
   logoSrc?: string;
+  logoClassName?: string;
   roles: OrgRoleBlock[];
 }
 
-export const ORGANIZATIONS: OrganizationRecord[] = [
-  {
-    id: "org-hima-ti",
-    name: "Himpunan Mahasiswa Teknik Informatika (HIMA TI)",
-    logoSrc: "/assets/images/HIMATI.png",
-    roles: [
-      {
-        id: "hima-keorganisasian-2025",
-        role: "Divisi Keorganisasian — Anggota",
-        period: "Periode 2025",
-        items: [
-          {
-            id: "hima-1",
-            title: "Ketua Pelaksana Program Kerja Wengi Sabanda Sariksa",
-            meta: "Cijoho, April 2025",
-          },
-          {
-            id: "hima-2",
-            title: "Koordinator Seksi Humas Malam Bina Iman dan Takwa",
-            meta: "Mushola FKOM Universitas Kuningan, Juni 2025",
-          },
-          {
-            id: "hima-3",
-            title: "Pengabdian Masyarakat - Moderator Seminar Pengelolaan Sampah",
-            meta: "Ciputat, Mei 2025",
-          },
-          {
-            id: "hima-4",
-            title: "Mentor Peserta PKKMB FKOM Universitas Kuningan",
-            meta: "FKOM Universitas Kuningan, September 2025",
-          },
-          {
-            id: "hima-5",
-            title: "Mentor Peserta Connect and Code - Kaderisasi Mahasiswa baru Program Studi",
-            meta: "Lempong Balong, September - Oktober 2025",
-          },
-          {
-            id: "hima-6",
-            title: "Pameran Virtual Reality dan Robotika PKKMB Universitas Kuningan",
-            meta: "Sekretariat Ekraf, Juni 2025",
-          },
-          {
-            id: "hima-7",
-            title: "Pameran Virtual Reality di DKVest FKOM Universitas Kuningan",
-            meta: "FKOM Universitas Kuningan, Oktober 2025",
-          },
-          {
-            id: "hima-8",
-            title: "Panitia Techno Versary",
-            meta: "FKOM, SC Universitas Kuningan, November - Desember 2025",
-          },
-        ],
-      },
-      {
-        id: "hima-bph-2026",
-        role: "Badan Pengurus Harian — Sekretaris Umum II",
-        period: "Periode 2026",
-      },
-      {
-        id: "hima-ppk-2026",
-        role: "Ketua PPK Ormawa HIMA TI",
-        period: "Periode 2026",
-      },
-    ],
-  },
-  {
-    id: "org-pbk",
-    name: "Paguyuban Barudak Komputer (PBK)",
-    logoSrc: "/assets/images/PBK.png",
-    roles: [
-      {
-        id: "pbk-eksternal-2025",
-        role: "Divisi Hubungan Eksternal — Anggota",
-        period: "Periode 2025",
-        items: [
-          {
-            id: "pbk-1",
-            title: "Ketua Pelaksana Seminar Blockhain dan Fundamental Pemrograman",
-            meta: "Aula FKOM Universitas Kuningan, Februari 2025",
-          },
-          {
-            id: "pbk-2",
-            title: "Pemateri Workshop Internet Of Things dan Robotika",
-            meta: "Lab RPL FKOM Universitas Kuningan, November 2025",
-          },
-          {
-            id: "pbk-3",
-            title: "Pemateri Virtual Reality dan Robotika Perkemahan Wirakarya Kuningan",
-            meta: "Subang, Desember 2025",
-          },
-        ],
-      },
-      {
-        id: "pbk-akademis-2026",
-        role: "Divisi Akademis — Anggota",
-        period: "Periode 2026",
-      },
-    ],
-  },
-];
+const ORG_LOGOS: Record<string, { src: string; imgClassName?: string }> = {
+  "org-hima-ti": { src: "/assets/images/HIMATI.png" },
+  "org-pbk": { src: "/assets/images/PBK.png" },
+  "org-genbi": { src: "/assets/images/GenBI.png", imgClassName: "scale-110" },
+};
 
 interface OrganizationsProps {
   items?: OrganizationRecord[];
@@ -131,34 +37,13 @@ interface OrganizationsProps {
 export default function Organizations({ items: itemsProp }: OrganizationsProps) {
   const { t } = useLanguage();
 
-  const baseItems = itemsProp || ORGANIZATIONS;
-  const items = baseItems.map((org) => {
-    const orgTranslation = t.organizations.items.find((tOrg) => tOrg.id === org.id);
-    if (!orgTranslation) return org;
-
-    return {
+  const items: OrganizationRecord[] =
+    itemsProp ||
+    t.organizations.items.map((org) => ({
       ...org,
-      name: orgTranslation.name,
-      roles: org.roles.map((roleBlock) => {
-        const roleTranslation = orgTranslation.roles.find((r) => r.id === roleBlock.id);
-        if (!roleTranslation) return roleBlock;
-
-        return {
-          ...roleBlock,
-          role: roleTranslation.role,
-          period: roleTranslation.period,
-          items: roleBlock.items?.map((actItem) => {
-            const itemTranslation = roleTranslation.items?.find((i) => i.id === actItem.id);
-            return {
-              ...actItem,
-              title: itemTranslation?.title ?? actItem.title,
-              meta: itemTranslation?.meta ?? actItem.meta,
-            };
-          }),
-        };
-      }),
-    };
-  });
+      logoSrc: ORG_LOGOS[org.id]?.src,
+      logoClassName: ORG_LOGOS[org.id]?.imgClassName,
+    }));
 
   return (
     <section
@@ -173,7 +58,7 @@ export default function Organizations({ items: itemsProp }: OrganizationsProps) 
           </span>
         </div>
         <span className="text-xs text-neutral-400 tracking-[0.18em]">
-          07 / 08
+          09 / 10
         </span>
       </div>
 
@@ -184,7 +69,7 @@ export default function Organizations({ items: itemsProp }: OrganizationsProps) 
         </h2>
       </div>
 
-      {/* 2 Main Organizations Container */}
+      {/* Organizations Container */}
       <div className="space-y-8 md:space-y-10 pt-10 md:pt-14">
         {items.map((org) => (
           <article
@@ -200,7 +85,7 @@ export default function Organizations({ items: itemsProp }: OrganizationsProps) 
                     alt={org.name}
                     fill
                     unoptimized
-                    className="object-contain"
+                    className={`object-contain ${org.logoClassName ?? ""}`}
                   />
                 </div>
               )}

@@ -1,17 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context";
 
 export default function Contact() {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const emailAddress = "haqilabdillah@gmail.com";
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailAddress);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    if (!navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -27,7 +40,7 @@ export default function Contact() {
           </span>
         </div>
         <span className="text-xs text-neutral-400 tracking-[0.18em]">
-          08 / 08
+          10 / 10
         </span>
       </div>
 
@@ -102,7 +115,7 @@ export default function Contact() {
 
         {/* LinkedIn */}
         <a
-          href="https://www.linkedin.com/in/haqil-abdillah-b5bb49313?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          href="https://www.linkedin.com/in/haqil-abdillah-b5bb49313"
           target="_blank"
           rel="noopener noreferrer"
           className="py-3 flex items-center justify-between group hover:bg-neutral-50/80 active:bg-neutral-100/80 transition-colors"
@@ -188,7 +201,7 @@ export default function Contact() {
             {t.contact.channels.linkedinLabel}
           </span>
           <a
-            href="https://linkedin.com/in/haqilabdillah"
+            href="https://www.linkedin.com/in/haqil-abdillah-b5bb49313"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-semibold tracking-[0.06em] text-neutral-950 hover:opacity-60 transition-opacity inline-flex items-center gap-2"

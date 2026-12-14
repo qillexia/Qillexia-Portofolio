@@ -9,107 +9,65 @@ interface ProjectItem {
   index: string;
   title: string;
   category: string;
-  year: string;
   description: string;
   stack: string[];
-  link: string;
-  imageSrc?: string;
-  isDarkPlate?: boolean;
+  imageSrc: string;
 }
 
-const PROJECTS: ProjectItem[] = [
+const PROJECT_META = [
   {
     id: "jejak-karya",
     index: "01",
-    title: "Jejak Karya",
-    category: "Mobile Application",
-    year: "2024",
-    description:
-      "Aplikasi mobile eksplorasi dan katalogisasi karya seni rupa serta artefak bersejarah berbasis kurasi terpadu. Menghadirkan pengalaman penjelajahan galeri digital yang imersif melalui kategorisasi medium, arsip detail informasi karya, serta antarmuka visual yang tenang dan intuitif guna memudahkan apresiasi seni bagi publik.",
-    stack: ["Dart", "Flutter", "REST API",],
-    link: "#",
+    stack: ["Dart", "Flutter", "REST API"],
     imageSrc: "/assets/images/JejakKarya.webp",
   },
   {
     id: "informatika-umc",
     index: "02",
-    title: "Profil Program Studi Teknik Informatika UMC",
-    category: "Web Platform",
-    year: "2024",
-    description:
-      "Perancangan dan pengembangan website profil institusi Program Studi Teknik Informatika Universitas Muhammadiyah Cirebon. Menghadirkan identitas visual modern, integrasi informasi kurikulum akademik, fasilitas peminatan, serta alur pendaftaran mahasiswa yang responsif lintas perangkat.",
     stack: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
-    link: "#",
     imageSrc: "/assets/images/CompanyUMC.webp",
   },
   {
     id: "lensa-cerdas",
     index: "03",
-    title: "Lensa Cerdas",
-    category: "Mobile Application",
-    year: "2024",
-    description:
-      "Aplikasi mobile pemindaian dan peringkas dokumen cerdas berbasis kecerdasan buatan (Vision AI). Memadukan pemindaian optik dokumen fisik dengan konversi teks presisi, pengekstraksian poin-poin utama secara instan, serta manajemen arsip aktivitas penelusuran dokumen.",
     stack: ["Kotlin", "Vision AI / OCR", "REST API", "Mobile UI/UX"],
-    link: "#",
     imageSrc: "/assets/images/LensaCerdas.webp",
   },
   {
     id: "sipas-windusengkahan",
     index: "04",
-    title: "SIPAS Desa Windusengkahan",
-    category: "E-Government",
-    year: "2024",
-    description:
-      "Sistem Informasi Pelayanan Administrasi Surat berbasis web untuk warga Balai Desa Windusengkahan. Menghadirkan alur pengajuan surat online yang transparan, otomasi pembuatan draf persuratan, serta efisiensi tata kelola arsip kependudukan desa secara terpusat.",
     stack: ["PHP Native", "PHPMailer", "JavaScript", "MySQL", "Tailwind CSS"],
-    link: "#",
     imageSrc: "/assets/images/DigitalisasiSurat.webp",
   },
   {
     id: "kasep",
     index: "05",
-    title: "KASEP — Kontrol Anak Sehat dan Edukasi Posyandu",
-    category: "Healthcare Platform",
-    year: "2024",
-    description:
-      "Platform pemantauan tumbuh kembang balita dan layanan posyandu digital berbasis web. Mengintegrasikan pencatatan parameter gizi anak, kalkulasi kurva pertumbuhan standar kesehatan, analisis pencegahan stunting, serta pusat edukasi interaktif bagi orang tua.",
     stack: ["Next.js", "Express.js", "Tailwind CSS"],
-    link: "#",
     imageSrc: "/assets/images/KASEP.webp",
   },
   {
     id: "cv-generator",
     index: "06",
-    title: "CV Generator",
-    category: "Web Application",
-    year: "2024",
-    description:
-      "Aplikasi berbasis web untuk pembuatan Curriculum Vitae (CV) terstandarisasi secara otomatis dalam hitungan menit. Dilengkapi formulir input data terstruktur, kalkulasi tata letak dokumen, serta integrasi pustaka TCPDF guna menghasilkan berkas PDF yang presisi, rapi, dan siap digunakan.",
     stack: ["PHP Native", "TCPDF", "JavaScript", "HTML5 / CSS3"],
-    link: "#",
     imageSrc: "/assets/images/CVGenerator.webp",
   },
 ];
 
 export default function Works() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const [showAll, setShowAll] = useState(false);
 
   const handleToggle = () => {
     setShowAll((prev) => !prev);
   };
 
-  const projectsList = PROJECTS.map((proj) => {
-    if (lang === "ID") {
-      return proj;
-    }
-    const translation = t.works.items?.find((item) => item.id === proj.id);
+  const projectsList: ProjectItem[] = PROJECT_META.map((meta) => {
+    const translation = t.works.items.find((item) => item.id === meta.id);
     return {
-      ...proj,
-      title: translation?.title ?? proj.title,
-      category: translation?.category ?? proj.category,
-      description: translation?.description ?? proj.description,
+      ...meta,
+      title: translation?.title ?? meta.id,
+      category: translation?.category ?? "",
+      description: translation?.description ?? "",
     };
   });
 
@@ -128,34 +86,15 @@ export default function Works() {
           }`}
         >
           <div className="relative aspect-[16/10] w-full border border-neutral-200 overflow-hidden bg-neutral-100">
-            {project.imageSrc ? (
-              <Image
-                src={project.imageSrc}
-                alt={project.title}
-                fill
-                unoptimized
-                loading={idx === 0 ? "eager" : "lazy"}
-                priority={idx === 0}
-                className="object-cover"
-              />
-            ) : (
-              <div
-                className={`w-full h-full flex items-center justify-center p-8 transition-colors duration-300 ${
-                  project.isDarkPlate
-                    ? "bg-neutral-950 text-white"
-                    : "bg-neutral-100 text-neutral-900"
-                }`}
-              >
-                <div className="text-center space-y-2">
-                  <span className="text-[10px] tracking-[0.24em] uppercase opacity-50 block font-medium">
-                    {project.category}
-                  </span>
-                  <h4 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-                    {project.title}
-                  </h4>
-                </div>
-              </div>
-            )}
+            <Image
+              src={project.imageSrc}
+              alt={project.title}
+              fill
+              unoptimized
+              loading={idx === 0 ? "eager" : "lazy"}
+              priority={idx === 0}
+              className="object-cover"
+            />
           </div>
         </div>
 
@@ -204,7 +143,7 @@ export default function Works() {
           </span>
         </div>
         <span className="text-xs text-neutral-400 tracking-[0.18em]">
-          04 / 08
+          04 / 10
         </span>
       </div>
 

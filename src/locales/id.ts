@@ -3,13 +3,11 @@ import type { Dictionary } from "./types";
 export const dictionaryID: Dictionary = {
   navbar: {
     brand: "Portofolio",
-    menu: "Menu",
-    close: "Tutup",
     items: [
       { label: "Tentang", href: "#intro" },
       { label: "Karya", href: "#works" },
       { label: "Prestasi", href: "#achievements" },
-      { label: "Organisasi", href: "#organizations" },
+      { label: "Pengalaman", href: "#experience" },
       { label: "Kontak", href: "#contact" },
     ],
   },
@@ -22,11 +20,11 @@ export const dictionaryID: Dictionary = {
     figureTag: "[ Fig. 01 ]",
     portraitLabel: "Potret",
     headline:
-      "Software Engineer & Creative Developer yang mendalami titik temu antara kejelasan sistem dan estetika visual.",
+      "Mobile & Frontend Developer yang berfokus pada implementasi fitur, integrasi API, dan arsitektur aplikasi yang terstruktur.",
     paragraphs: [
-      "Saya Muhammad Haqil Abdillah, mahasiswa Teknik Informatika Universitas Kuningan yang berfokus pada bidang Web Design, Web & Mobile Development, serta Internet of Things (IoT). Saya terbiasa merancang antarmuka yang intuitif sekaligus membangun aplikasi terintegrasi menggunakan teknologi seperti React, Next.js, PHP, Kotlin, dan Dart untuk menghasilkan solusi digital yang fungsional.",
-      "Selain pengembangan perangkat lunak, saya juga mengeksplorasi integrasi perangkat keras dalam proyek berbasis IoT serta aktif dalam kegiatan organisasi kampus guna mengasah kepemimpinan dan kolaborasi tim. Dengan pendekatan yang adaptif dan fokus pada penyelesaian masalah (problem solving), saya selalu antusias mempelajari teknologi baru serta berkolaborasi dalam berbagai proyek pengembangan.",
-      "Bagi saya, rekayasa perangkat lunak dan kepekaan visual harus berjalan selaras. Setiap baris kode dan keputusan desain merupakan proses terencana untuk menyaring kerumitan sistem menjadi solusi digital yang tenang, efisien, dan bernilai guna.",
+      "Saya **Muhammad Haqil Abdillah**, mahasiswa Teknik Informatika Universitas Kuningan yang berfokus pada **Mobile Development** serta **Frontend Development** untuk implementasi fitur dan integrasi API. Saya membangun aplikasi mobile yang fungsional dan terhubung penuh dengan layanan backend menggunakan Flutter, Dart, Kotlin, React, Next.js, dan TypeScript.",
+      "Selain pengembangan fitur aplikasi dan integrasi API, saya juga memiliki potensi di bidang **Internet of Things (IoT)** serta aktif dalam organisasi kampus dan komunitas guna mengasah kepemimpinan dan kolaborasi tim. Dengan pendekatan yang adaptif dan fokus pada penyelesaian masalah (*problem solving*), saya terus mendalami praktik rekayasa perangkat lunak modern dalam berbagai proyek pengembangan.",
+      "Bagi saya, kualitas aplikasi bertumpu pada logika fitur yang rapi, alur data yang konsisten, dan pengalaman pengguna yang mulus. Setiap baris kode disusun terencana untuk menerjemahkan kebutuhan sistem yang kompleks menjadi aplikasi yang andal, efisien, dan bernilai guna.",
     ],
     institution: "UNIVERSITAS KUNINGAN",
     major: "TEKNIK INFORMATIKA",
@@ -39,7 +37,6 @@ export const dictionaryID: Dictionary = {
   works: {
     sectionTag: "Bagian [04]",
     title: "Karya Pilihan",
-    viewProject: "Lihat Proyek",
     viewMore: "Lihat Lebih Banyak",
     viewLess: "Tampilkan Lebih Sedikit",
     items: [
@@ -81,7 +78,7 @@ export const dictionaryID: Dictionary = {
       {
         id: "cv-generator",
         title: "CV Generator",
-        category: "Web Application, Document Engine",
+        category: "Web Application",
         description:
           "Aplikasi berbasis web untuk pembuatan Curriculum Vitae (CV) terstandarisasi secara otomatis dalam hitungan menit. Dilengkapi formulir input data terstruktur, kalkulasi tata letak dokumen, serta integrasi pustaka TCPDF guna menghasilkan berkas PDF yang presisi, rapi, dan siap digunakan.",
       },
@@ -92,7 +89,6 @@ export const dictionaryID: Dictionary = {
     title: "Prestasi & Penghargaan",
     zoomLabel: "Perbesar",
     modalDocTag: "Dokumentasi Prestasi",
-    modalDocTitle: "Dokumentasi Prestasi",
     modalClose: "Tutup",
     items: [
       {
@@ -115,8 +111,33 @@ export const dictionaryID: Dictionary = {
       },
     ],
   },
-  certifications: {
+  scholarships: {
     sectionTag: "Bagian [06]",
+    title: "Beasiswa & Program",
+    items: [
+      {
+        id: "scholarship-bi",
+        year: "2026",
+        title: "Penerima Beasiswa Bank Indonesia",
+        category: "Beasiswa",
+        organizer: "Bank Indonesia",
+        description:
+          "Terpilih sebagai penerima Beasiswa Bank Indonesia bagi mahasiswa berprestasi sekaligus anggota aktif Generasi Baru Indonesia (GenBI) Cirebon Komisariat Universitas Kuningan.",
+      },
+      {
+        id: "scholarship-dbs",
+        year: "2026",
+        title:
+          "Penerima Beasiswa Progresif Alur AI Engineer — Coding Camp 2026 powered by DBS Foundation",
+        category: "Beasiswa",
+        organizer: "DBS Foundation & Dicoding Indonesia",
+        description:
+          "Terpilih sebagai penerima beasiswa progresif pada alur AI Engineer dalam program pelatihan intensif Coding Camp 2026 powered by DBS Foundation yang berfokus pada pengembangan kecerdasan buatan dan rekayasa perangkat lunak modern.",
+      },
+    ],
+  },
+  certifications: {
+    sectionTag: "Bagian [07]",
     title: "Sertifikasi & Lisensi",
     showMore: "Lihat Lebih Banyak ({count} Sertifikat)",
     showLess: "Tampilkan Lebih Sedikit",
@@ -265,8 +286,26 @@ export const dictionaryID: Dictionary = {
       },
     ],
   },
+  experience: {
+    sectionTag: "Bagian [08]",
+    title: "Pengalaman",
+    items: [
+      {
+        id: "exp-safrenz",
+        company: "PT Karya Inovasi Hantara (Safrenz)",
+        role: "Mobile & Frontend Developer — Magang",
+        period: "2026 — Sekarang",
+        mode: "Remote",
+        highlights: [
+          "Implementasi fitur aplikasi mobile dan alur frontend.",
+          "Integrasi REST API serta pengelolaan state dan alur data.",
+          "Kolaborasi remote untuk pengujian fitur dan perbaikan bug.",
+        ],
+      },
+    ],
+  },
   organizations: {
-    sectionTag: "Bagian [07]",
+    sectionTag: "Bagian [09]",
     title: "Pengalaman Organisasi",
     items: [
       {
@@ -347,12 +386,12 @@ export const dictionaryID: Dictionary = {
               {
                 id: "pbk-1",
                 title:
-                  "Ketua Pelaksana Seminar Blockhain dan Fundamental Pemrograman",
+                  "Ketua Pelaksana Seminar Blockchain dan Fundamental Pemrograman",
                 meta: "Aula FKOM Universitas Kuningan, Februari 2025",
               },
               {
                 id: "pbk-2",
-                title: "Pemateri Workshop Internet Of Things dan Robotika",
+                title: "Pemateri Workshop Internet of Things dan Robotika",
                 meta: "Lab RPL FKOM Universitas Kuningan, November 2025",
               },
               {
@@ -370,15 +409,26 @@ export const dictionaryID: Dictionary = {
           },
         ],
       },
+      {
+        id: "org-genbi",
+        name: "Generasi Baru Indonesia (GenBI) Cirebon Komisariat Universitas Kuningan",
+        roles: [
+          {
+            id: "genbi-pubsos-2026",
+            role: "Divisi Publikasi dan Sosialisasi — Anggota",
+            period: "Periode 2026",
+          },
+        ],
+      },
     ],
   },
   contact: {
-    sectionTag: "Bagian [08]",
+    sectionTag: "Bagian [10]",
     inquiriesTag: "Inquiries & Collaboration",
     heading: "Mari Terhubung & Membangun Solusi Digital Bersama.",
     availabilityTag: "Ketersediaan Kolaborasi",
     availabilityDesc:
-      "Terbuka untuk kolaborasi proyek rekayasa perangkat lunak, perancangan antarmuka web & mobile, implementasi sistem IoT, serta peluang magang dan riset teknologi.",
+      "Terbuka untuk kolaborasi pengembangan aplikasi mobile, implementasi fitur frontend dan integrasi API, proyek pendukung berbasis IoT, serta peluang magang dan riset teknologi.",
     emailTag: "Kirim Surel Langsung",
     copyEmail: "Salin Email",
     copiedEmail: "Tersalin ✓",
