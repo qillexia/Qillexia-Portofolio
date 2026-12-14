@@ -474,10 +474,20 @@ export default function WavingPortfolioLanding({
   const headRectRef = React.useRef<DOMRect | null>(null);
 
   React.useEffect(() => {
+    let lastCovered: boolean | null = null;
+    const updateCovered = () => {
+      const covered = window.scrollY > window.innerHeight;
+      if (covered !== lastCovered) {
+        lastCovered = covered;
+        rootRef.current?.setAttribute("data-covered", covered ? "true" : "false");
+      }
+    };
     const invalidateRects = () => {
       rootRectRef.current = null;
       headRectRef.current = null;
+      updateCovered();
     };
+    updateCovered();
     window.addEventListener("resize", invalidateRects, { passive: true });
     window.addEventListener("scroll", invalidateRects, { passive: true });
     return () => {
@@ -779,6 +789,7 @@ const WPL_CSS = `
 .wpl-char:focus-visible .wpl-head{filter:drop-shadow(0 0 6px var(--wpl-accent))}
 .wpl-tilt{transform-box:view-box;transform-origin:205px 600px;transform:rotate(-7deg)}
 .wpl-breathe{transform-box:view-box;transform-origin:205px 600px;animation:wpl-breathe 3.8s ease-in-out infinite}
+.wpl-root[data-covered="true"] .wpl-breathe,.wpl-root[data-covered="true"] .wpl-eyes{animation-play-state:paused}
 .wpl-uarm{transform-box:view-box;transform-origin:288px 248px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .wpl-farm{transform-box:view-box;transform-origin:348px 346px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .wpl-hand{transform-box:view-box;transform-origin:392px 216px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}

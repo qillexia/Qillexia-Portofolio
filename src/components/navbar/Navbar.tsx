@@ -70,7 +70,7 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-[60] w-full bg-white/95 backdrop-blur-md border-b border-neutral-100">
+    <header className="fixed top-0 left-0 right-0 z-[60] w-full bg-white border-b border-neutral-100">
       <div className="relative max-w-[1440px] mx-auto px-8 md:px-14 lg:px-16 h-16 flex items-center justify-between">
         {/* Left: Brand on Desktop, Language Switcher on Mobile/Tab */}
         <div className="flex items-center">

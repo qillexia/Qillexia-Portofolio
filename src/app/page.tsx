@@ -11,9 +11,9 @@ import { Contact } from "@/components/contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative bg-white">
+    <main className="min-h-screen relative bg-white pt-16">
       <Hero />
-      <div className="relative z-10 bg-white rounded-t-[32px] sm:rounded-t-[40px] md:rounded-t-[48px] shadow-[0_-20px_50px_rgba(0,0,0,0.06)] border-t border-neutral-200">
+      <div className="relative z-10 bg-white rounded-t-[32px] sm:rounded-t-[40px] md:rounded-t-[48px] shadow-[0_-12px_24px_rgba(0,0,0,0.05)] border-t border-neutral-200">
         <Intro />
         <Skills />
         <Works />

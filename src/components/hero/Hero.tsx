@@ -9,7 +9,7 @@ export default function Hero(props: WavingPortfolioLandingProps) {
   const { t } = useLanguage();
 
   return (
-    <section id="hero" className="w-full sticky top-16 z-0">
+    <section id="hero" className="w-full sticky top-16 z-0 transform-gpu">
       <WavingPortfolioLanding
         title="Portfolio"
         lettersLeft={["P", "F"]}
